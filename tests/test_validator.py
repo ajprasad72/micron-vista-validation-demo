@@ -20,3 +20,10 @@ def test_batch_summary_counts():
     summary = summarize_batch(load_sample_readings())
     assert summary["total"] == 4
     assert summary["passed"] + summary["failed"] == 4
+
+
+def test_exact_max_temp_boundary_passes():
+    r = ModuleReading("HBM4E-004", "HBM4E", "Boise", 85.0, 1250.0, 1e-13)
+    res = evaluate_module(r)
+    assert res["passed"] is True
+    assert res["failures"] == []
