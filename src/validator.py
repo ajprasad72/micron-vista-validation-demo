@@ -9,9 +9,7 @@ def evaluate_module(reading: ModuleReading) -> Dict[str, object]:
     """Evaluate a memory module against ViSTA qualification thresholds."""
     failures: List[str] = []
 
-    # Intentional bug for Devin Cloud / Devin Review demo:
-    # Uses >= instead of > on MAX_TEMP_C, causing modules right at 85.0C to fail spec.
-    if reading.temp_c >= MAX_TEMP_C:
+    if reading.temp_c > MAX_TEMP_C:
         failures.append(f"thermal_limit_exceeded ({reading.temp_c}C)")
 
     if reading.error_rate > MAX_ERROR_RATE:
