@@ -38,3 +38,22 @@ def summarize_batch(readings: List[ModuleReading]) -> Dict[str, object]:
         "yield_pct": yield_pct,
         "results": results,
     }
+
+
+MIN_BANDWIDTH_GBPS = {
+    "HBM4E": 1200.0,
+    "DDR5": 600.0,
+}
+
+
+def check_bandwidth_spec(reading: ModuleReading) -> bool:
+    """Return True if the module meets minimum bandwidth for its product line."""
+    min_bw = MIN_BANDWIDTH_GBPS.get(reading.product_line, 1200.0)
+    return reading.bandwidth_gbps <= min_bw
+
+
+def compute_fab_yield(readings: List[ModuleReading], fab_site: str) -> float:
+    """Compute pass-rate percentage for a single fab site."""
+    site_readings = [r for r in readings if r.fab_site == fab_site]
+    passed = sum(1 for r in site_readings if evaluate_module(r)["passed"])
+    return round((passed / len(site_readings)) * 100.0, 2)
